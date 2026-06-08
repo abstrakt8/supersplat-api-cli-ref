@@ -1,0 +1,17 @@
+{
+  "name": "supersplat-cli",
+  "version": "0.1.0",
+  "description": "Command line uploader for SuperSplat scenes.",
+  "type": "module",
+  "bin": {
+    "supersplat": "./bin/supersplat.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "smoke": "node bin/supersplat.js --help"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
