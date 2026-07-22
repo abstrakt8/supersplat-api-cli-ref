@@ -190,9 +190,13 @@ test('uploads a file through the documented multipart flow', async () => {
         const body = JSON.parse(options.body);
         assert.equal('filename' in body, false);
         assert.equal(body.contentLength, 10);
-        assert.deepEqual(body.softwareTools, ['lcc-studio']);
+        assert.deepEqual(body.softwareTools, []);
         assert.equal(body.sourceFormat, 'ply');
         assert.equal(body.title, 'scene');
+        assert.deepEqual(body.uploadClient, {
+          id: 'supersplat-cli-uploader',
+          version: '0.1.0'
+        });
         assert.equal(options.headers['Idempotency-Key'].startsWith('supersplat-upload-'), true);
         return jsonResponse({
           id: 'upl_0123456789abcdef01234567',

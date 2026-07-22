@@ -12,7 +12,11 @@ import {
 } from './state.js';
 import { UserError, chunk } from './utils.js';
 
-const softwareTools = ['lcc-studio'];
+const softwareTools = [];
+const uploadClient = {
+  id: 'supersplat-cli-uploader',
+  version: '0.1.0'
+};
 
 export async function uploadScene({
   apiKey,
@@ -180,7 +184,8 @@ async function getOrCreateSession({
     contentLength: fileStat.size,
     softwareTools,
     title,
-    sourceFormat
+    sourceFormat,
+    uploadClient
   };
 
   if (description) {
